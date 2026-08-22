@@ -1,0 +1,16 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: bot/Dockerfile
+    container_name: telegram_bot
+    env_file:
+      - ./bot/.env
+    volumes:
+      - ./bot/data:/app/data
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
